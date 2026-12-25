@@ -7,6 +7,8 @@ ADIM=${ADIM:-12000}
 python3 veri_uret.py
 g++ -O3 -mavx2 -mfma -std=c++17 -fopenmp main_gpt.cpp -o mini_gpt
 g++ -O3 -mavx2 -mfma -std=c++17 -fopenmp degerlendir.cpp -o degerlendir
+g++ -O2 -mavx2 -mfma -std=c++17 gradkontrol.cpp -o gradkontrol
+./gradkontrol > sonuc_gradyan.txt
 g++ -O2 -std=c++17 bpe_test.cpp -o bpe_test
 ./bpe_test egitim.txt > sonuc_bpe.txt
 
