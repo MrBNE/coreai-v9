@@ -1,0 +1,21 @@
+name: CoreAI egitim
+on: workflow_dispatch
+
+jobs:
+  egit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42, 43, 44]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash calistir.sh ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed${{ matrix.seed }}
+          path: |
+            sonuc_*.txt
+            best_v9_*.bin
