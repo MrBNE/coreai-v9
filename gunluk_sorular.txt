@@ -1,0 +1,119 @@
+# CoreAI gunluk soru listesi: 8 konu, 100 soru.
+# Bicim: soru | kabul edilen cevapta bulunmasi gereken kalip (duzenli ifade)
+# Bu liste kor test DEGILDIR; acikca gorulur ve gelistirme icin kullanilir.
+
+# tanisma
+hello! | \b(hi|hello|hey)\b
+how are you? | \b(fine|good|well|great|okay)\b
+what is your name? | \b(core|my name is)\b
+who are you? | \b(core|computer|program|robot|chat)\b
+how old are you? | \b(old|age|computer|program|years?)\b
+where are you from? | \b(i am from|i come from|computer|internet)\b
+where do you live? | \b(i live|computer|internet)\b
+are you a robot? | \b(yes|computer|program|robot)\b
+my name is ali. | \bali\b
+i am from turkey. | \b(turkey|nice|country)\b
+i am twenty years old. | \b(twenty|age|young|nice|old)\b
+nice to meet you. | \b(nice to meet|you too|glad)\b
+goodbye! | \b(bye|goodbye|see you)\b
+
+# sevmek
+do you like pizza? | \b(i like|i love|i do not|i can not|pizza)\b
+do you like music? | \b(i like|i love|i do not|i can not|music)\b
+do you like cats? | \b(i like|i love|i do not|cats?)\b
+what is your favorite color? | \b(red|blue|green|yellow|black|white|pink|brown)\b
+what is your favorite food? | \b(pizza|rice|soup|bread|fish|salad|pasta|chicken|eat|food)\b
+i love pizza. | \bpizza\b
+i like blue. | \bblue\b
+i like football. | \b(football|fun|great|play|sport)\b
+i do not like fish. | what food
+do you like to read? | \b(i like|i love|i do not|read|books?)\b
+i love music. | \b(music|great|nice|fun|listen)\b
+i hate rain. | \b(rain|sorry|weather|okay|umbrella)\b
+
+# saat-sayi-fiyat
+what time is it? | \b(clock|time|know|watch|morning|afternoon)\b
+what day is it today? | \b(today is|i do not know|calendar)\b
+today is monday. what is tomorrow? | \btuesday\b
+today is sunday. what is tomorrow? | \bmonday\b
+how much is this? | \b(which|what)\b
+how much is the bag? | \bdollars\b
+how much are the shoes? | \bshoes are\b.*\bdollars\b
+what is two plus two? | \bfour\b
+how many days are in a week? | \bseven\b
+when do you get up? | \b(i get up|computer|sleep|early|morning)\b
+let us meet at five. | \b(five|okay|see you|great)\b
+can i pay with cash? | \b(yes|cash|card)\b
+
+# yer-ulasim
+where is the library? | \b(left|right|walk|straight|next|block|behind|near)\b
+where is the toilet? | \b(left|right|walk|straight|next|block|behind|near|floor)\b
+where is the school? | \b(left|right|walk|straight|next|block|behind|near)\b
+where is the bank? | \b(left|right|walk|straight|next|block|behind|near)\b
+how can i go to the airport? | \b(taxi|train|bus|left|right|walk)\b
+is the park far? | \b(minutes|near|far|walk|yes|no)\b
+i am lost. | \b(where|help|map|ask|go)\b
+where is the bus stop? | \b(left|right|walk|straight|next|block|behind|near)\b
+i go to work by bus. | \b(bus|good|work|habit)\b
+i need a taxi. | \b(taxi|call|where)\b
+is the station near here? | \b(yes|no|near|left|right|straight|walk|turn)\b
+turn left or right? | \b(left|right)\b
+
+# saglik-duygu
+i am tired. | \b(rest|sleep|sorry|bed)\b
+i am hungry. | \b(eat|food)\b
+i am thirsty. | \b(drink|water)\b
+i am sad. | \b(sorry|friend|why)\b
+i am happy. | \b(good|great|happy|glad)\b
+i am bored. | \b(read|play|walk|friend|hobby|do|try)\b
+i am angry. | \b(sorry|calm|why|happened|relax)\b
+i am sick. | \b(doctor|rest|sorry)\b
+i have a headache. | \b(doctor|rest|sorry|water|medicine)\b
+i need a doctor. | \b(hospital|doctor is|call|see a doctor|pharmacy|go to)\b
+my tooth hurts. | \b(doctor|dentist|sorry)\b
+are you happy? | \b(yes|happy|fine|computer|feel)\b
+
+# aile-ev-okul
+do you have a family? | \b(family|computer)\b
+i have two sisters. | \b(sisters?|family|nice|great)\b
+my mother is a teacher. | \b(teacher|work|family)\b
+my father works in a bank. | \b(work|job|father)\b
+i have a dog. | \bdog\b
+i live in a small house. | \b(house|home|nice|small)\b
+my room is very big. | \b(room|nice|big|great)\b
+i go to school. | \b(school|study|good|nice|habit)\b
+i am a student. | \b(study|school|learn)
+i am studying english. | \b(english|good|great|study|learn)\b
+my teacher is very nice. | that is (nice|good|great)|good to hear|great
+i do my homework. | \b(homework|good|habit|great)\b
+
+# hava-zaman
+how is the weather? | \b(weather|sunny|rainy|cold|hot|know|window)\b
+it is hot today. | \b(hot|water|shade|drink|warm)\b
+it is very cold. | \b(cold|coat|warm)\b
+is it raining? | \b(rain|umbrella|know|window)\b
+it is raining. | \bumbrella\b
+i like summer. | \bsummer\b
+it is sunny today. | \b(sun|nice|great|walk|park|hat)\b
+what did you do today? | \b(computer|talk|chat|i)\b.*\b(talk|chat|did|computer|help)\b
+i went to the park yesterday. | \b(nice|how was|fun|great)\b
+i will visit my friend tomorrow. | \b(nice|fun|great|friend|have)\b
+i played football yesterday. | \b(fun|enjoy|great|win)\b
+i had breakfast. | \b(good|what|breakfast|nice|great)\b
+
+# kisa-yardim
+can you help me? | \b(yes|sure|help|what)\b
+can you repeat that? | \b(remember|sorry|again|sure)\b
+can you speak slowly? | \b(yes|sure|okay|sorry)\b
+thanks. | \b(welcome)\b
+sorry. | \b(okay|problem|worry|all right)\b
+yes. | ^(good|great|okay)[.!]( |$)
+no. | ^(okay|all right)[.!]$
+why? | \b(know|sure|think|because|understand|mean)\b
+really? | \b(yes|really|true|sure)\b
+i want water. | \b(water)\b
+can i have a pizza? | \bpizza\b
+asdf qwer zxcv. | \b(do not understand|do not know)\b
+what does this word mean? | \b(which|word|know|understand)\b
+i do not understand. | \b(sorry|again|repeat|explain)\b
+have a nice day! | \b(you too|bye|goodbye|thank)\b
