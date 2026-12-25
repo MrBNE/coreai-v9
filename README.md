@@ -14,3 +14,7 @@ Hedef: 8 gunluk konuda A2'ye yakin, birkac turu hatirlayan, kendi yazdigimiz mod
 
 ## Olcme
     python3 olc.py ./mini_gpt best_v9_seed44.bin rapor.txt
+
+## Veri
+On egitim metni: TinyStories (Eldan ve Li), https://huggingface.co/datasets/roneneldan/TinyStories
+Lisans: CDLA-Sharing-1.0. Veri depoya konmaz, calisma sirasinda indirilir.
