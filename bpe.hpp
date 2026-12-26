@@ -20,7 +20,7 @@ struct BPE {
 
     // kucuk harf, kelime / noktalama ayrimi (kesme isareti kelimede kalir)
     static std::vector<std::string> words(std::string s) {
-        for (auto& r : {std::pair<const char*, const char*>{"\xC4\xB0", "i"}, {"\xE2\x80\x99", "'"}, {"\xE2\x80\x98", "'"}}) {
+        for (auto& r : {std::pair<const char*, const char*>{"\xC4\xB0", "i"}, {"\xE2\x80\x99", "'"}, {"\xE2\x80\x98", "'"}, {"\xE2\x80\x9C", "\""}, {"\xE2\x80\x9D", "\""}}) {
             const std::string from = r.first;
             for (size_t p; (p = s.find(from)) != std::string::npos;) s.replace(p, from.size(), r.second);
         }
