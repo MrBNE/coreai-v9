@@ -1,0 +1,87 @@
+name: CoreAI yeni model
+on:
+  workflow_dispatch:
+    inputs:
+      asama:
+        description: asama
+        type: choice
+        options: [on-egitim, ince-ayar]
+        default: on-egitim
+      onceki:
+        description: onceki calismanin numarasi (devam ya da ince ayar icin)
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  on-egitim:
+    if: inputs.asama == 'on-egitim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: inputs.onceki != ''
+        with:
+          name: on-egitim
+          run-id: ${{ inputs.onceki }}
+          github-token: ${{ github.token }}
+      - name: Derle ve sina
+        run: |
+          F="-O3 -mavx2 -mfma -std=c++17 -fopenmp"
+          g++ $F model_test.cpp -o model_test && ./model_test
+          g++ $F train.cpp -o train
+      - name: Veri indir
+        run: |
+          U=https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main
+          curl -L --fail --retry 3 -r 0-39999999 -o ts_egitim.txt $U/TinyStoriesV2-GPT4-train.txt
+          curl -L --fail --retry 3 -o ts_dogrulama.txt $U/TinyStoriesV2-GPT4-valid.txt
+      - name: On egitim
+        run: |
+          set -o pipefail
+          ./train pretrain --bpe bpe_coreai.txt --data ts_egitim.txt --valid ts_dogrulama.txt \
+            --out on.ck --tokens 40000000 --minutes 300 | tee -a sonuc_onegitim.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: on-egitim
+          path: |
+            on.ck
+            sonuc_onegitim.txt
+
+  ince-ayar:
+    if: inputs.asama == 'ince-ayar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42, 43, 44]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: on-egitim
+          run-id: ${{ inputs.onceki }}
+          github-token: ${{ github.token }}
+      - name: Derle
+        run: |
+          F="-O3 -mavx2 -mfma -std=c++17 -fopenmp"
+          g++ $F train.cpp -o train
+          g++ $F chat.cpp -o chat
+      - name: Ince ayar ve olcum
+        run: |
+          set -o pipefail
+          python3 veri_uret.py
+          ./train finetune --bpe bpe_coreai.txt --data egitim.txt --valid dev_secim_v4.txt \
+            --from on.ck --out ince.ck --seed ${{ matrix.seed }} --minutes 270 | tee sonuc_ince_seed${{ matrix.seed }}.txt
+          python3 olc.py ./chat ince.ck.best sonuc_gunluk_seed${{ matrix.seed }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ince-seed${{ matrix.seed }}
+          path: |
+            ince.ck.best
+            sonuc_*seed*.txt
