@@ -1,0 +1,27 @@
+name: Persona inceleme
+on: workflow_dispatch
+
+jobs:
+  incele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Indir
+        run: |
+          curl -L --fail --retry 3 -o personachat.tgz http://parl.ai/downloads/personachat/personachat.tgz
+          sha256sum personachat.tgz
+          mkdir pc && tar -xzf personachat.tgz -C pc
+          find pc -type f | sort
+      - name: Suz ve raporla
+        run: |
+          set -o pipefail
+          F=$(find pc -name train_none_original_no_cands.txt | head -1)
+          test -n "$F"
+          python3 persona_suz.py "$F" persona.txt | tee sonuc_persona.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: persona
+          path: |
+            persona.txt
+            sonuc_persona.txt
