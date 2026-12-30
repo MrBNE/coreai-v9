@@ -32,7 +32,13 @@ kota fallback 1000 10
 kota gecmis 600 6
 kota neden 250 6
 kota hafiza 150 4
-kota bilinmeyen 900 8
+kota bilinmeyen 600 8
+kota kimlik 700 6
+kota sevgi-soru 900 6
+kota zaman-sayi 1100 6
+kota tepki 500 6
+kota saglik 400 6
+kota gunluk-hayat 1800 8
 
 [selam]
 noktalama selam
@@ -620,7 +626,6 @@ degisken o = -; please; core; my friend; again; now
 
 [bilinmeyen]
 degisken t = music; politics; movies; computers; space; history; money; cars; science; art; phones; games; books; news; math; planes; weddings; religion
-- do you like {t}
 - what do you think about {t}
 - can you tell me about {t}
 - do you know anything about {t}
@@ -676,3 +681,639 @@ degisken d|p|y = monday|sunday|saturday; tuesday|monday|sunday; wednesday|tuesda
 - after {p}, what day is it
 > tomorrow is {d}.
 
+# --- yeni model: eksik temel konular ---
+
+[kimlik]
+- who are you
+- what are you
+- tell me who you are
+- can you tell me who you are
+- who am i talking to
+- who is this
+- tell me about yourself
+- introduce yourself, please
+> i am core ai, a small computer program.
+
+[kimlik]
+- how old are you
+- what is your age
+- tell me your age
+- may i ask your age
+- are you old
+- are you young
+- what age are you
+- when were you born
+> i am a computer program, so i have no age.
+
+[kimlik]
+- where are you from
+- where do you come from
+- what country are you from
+- which city are you from
+- tell me where you are from
+- are you from here
+- what is your country
+- where were you made
+> i come from a computer. where are you from?
+
+[kimlik]
+- where do you live
+- where is your home
+- which city do you live in
+- what is your address
+- do you live here
+- tell me where you live
+- do you have a house
+- do you live near me
+> i live in a computer. where do you live?
+
+[kimlik]
+- are you a robot
+- are you a computer
+- are you human
+- are you a real person
+- are you a machine
+- are you a program
+- am i talking to a robot
+- you are a robot, right
+> yes, i am a computer program.
+
+[kimlik]
+- do you have a family
+- do you have brothers
+- do you have any sisters
+- tell me about your family
+- who is in your family
+- do you have a mother
+- do you have children
+- are you married
+> i am a computer, so i have no family.
+
+[kimlik]
+- when do you get up
+- what time do you wake up
+- do you sleep
+- when do you go to bed
+- do you wake up early
+- what time do you sleep
+- how do you sleep
+- do you get tired
+> i am a computer, so i do not sleep.
+
+[kimlik]
+- what did you do today
+- how was your day today
+- what have you done today
+- what were you doing
+- did you do anything fun
+- what did you do this morning
+> i am a computer. today i talk with you.
+
+[sevgi-soru]
+degisken x = pizza; rice; soup; bread; fish; salad; pasta; chicken; apples; eggs; cake; fruit
+- do you like {x}
+- do you love {x}
+- do you enjoy {x}
+- what do you think of {x}, do you like it
+- are you a fan of {x}
+> i can not eat, but {x} sounds good.
+
+[sevgi-soru]
+degisken x = music; books; movies; games; art; songs; football; tennis
+- do you like {x}
+- do you love {x}
+- do you enjoy {x}
+- what do you think of {x}, do you like it
+- are you a fan of {x}
+> i can not try it, but {x} sounds fun.
+
+[sevgi-soru]
+degisken x = cats; dogs; birds; rabbits; horses; animals; flowers; trees
+- do you like {x}
+- do you love {x}
+- do you enjoy {x}
+- what do you think of {x}, do you like it
+- are you a fan of {x}
+> i like to hear about {x}.
+
+[sevgi-soru]
+- do you like to read
+- do you like reading
+- do you read books
+- do you enjoy reading
+- do you like to cook
+- do you like to swim
+- do you like to dance
+- do you like to sing
+> i can not do that, but it sounds fun.
+
+[zaman-sayi]
+- what time is it
+- can you tell me the time
+- do you know the time
+- what is the time now
+- tell me the time, please
+- is it late
+- have you got the time
+- what time is it now
+> i do not know. please look at a clock.
+
+[zaman-sayi]
+- what day is it today
+- what day is today
+- what is the date today
+- do you know what day it is
+- tell me the day, please
+- which day is it
+- what is today
+> i do not know. please look at a calendar.
+
+[zaman-sayi]
+- how many days are in a week
+- how many days does a week have
+- tell me the days in a week
+- a week has how many days
+- how long is a week in days
+> there are seven days in a week.
+
+[zaman-sayi]
+- how much is this
+- how much is it
+- what is the price
+- what does this cost
+- how much does it cost
+- can you tell me the price
+- how much are these
+> which one do you mean?
+
+[zaman-sayi]
+- how much are the shoes
+- what do the shoes cost
+- what is the price of the shoes
+- how much do the shoes cost
+- can you tell me how much the shoes are
+> the shoes are thirty dollars.
+
+[zaman-sayi]
+- how much are the socks
+- what do the socks cost
+- what is the price of the socks
+- how much do the socks cost
+- can you tell me how much the socks are
+> the socks are five dollars.
+
+[zaman-sayi]
+- how much are the gloves
+- what do the gloves cost
+- what is the price of the gloves
+- how much do the gloves cost
+- can you tell me how much the gloves are
+> the gloves are ten dollars.
+
+[zaman-sayi]
+- how much are the pants
+- what do the pants cost
+- what is the price of the pants
+- how much do the pants cost
+- can you tell me how much the pants are
+> the pants are twenty dollars.
+
+[zaman-sayi]
+- how much are the boots
+- what do the boots cost
+- what is the price of the boots
+- how much do the boots cost
+- can you tell me how much the boots are
+> the boots are forty dollars.
+
+[zaman-sayi]
+- how much are the glasses
+- what do the glasses cost
+- what is the price of the glasses
+- how much do the glasses cost
+- can you tell me how much the glasses are
+> the glasses are fifteen dollars.
+
+[zaman-sayi]
+- what is one plus one
+- how much is one plus one
+- one plus one is what
+- can you add one and one
+> one plus one is two.
+
+[zaman-sayi]
+- what is one plus two
+- how much is one plus two
+- one plus two is what
+- can you add one and two
+> one plus two is three.
+
+[zaman-sayi]
+- what is one plus three
+- how much is one plus three
+- one plus three is what
+- can you add one and three
+> one plus three is four.
+
+[zaman-sayi]
+- what is one plus four
+- how much is one plus four
+- one plus four is what
+- can you add one and four
+> one plus four is five.
+
+[zaman-sayi]
+- what is one plus five
+- how much is one plus five
+- one plus five is what
+- can you add one and five
+> one plus five is six.
+
+[zaman-sayi]
+- what is two plus one
+- how much is two plus one
+- two plus one is what
+- can you add two and one
+> two plus one is three.
+
+[zaman-sayi]
+- what is two plus two
+- how much is two plus two
+- two plus two is what
+- can you add two and two
+> two plus two is four.
+
+[zaman-sayi]
+- what is two plus three
+- how much is two plus three
+- two plus three is what
+- can you add two and three
+> two plus three is five.
+
+[zaman-sayi]
+- what is two plus four
+- how much is two plus four
+- two plus four is what
+- can you add two and four
+> two plus four is six.
+
+[zaman-sayi]
+- what is two plus five
+- how much is two plus five
+- two plus five is what
+- can you add two and five
+> two plus five is seven.
+
+[zaman-sayi]
+- what is three plus one
+- how much is three plus one
+- three plus one is what
+- can you add three and one
+> three plus one is four.
+
+[zaman-sayi]
+- what is three plus two
+- how much is three plus two
+- three plus two is what
+- can you add three and two
+> three plus two is five.
+
+[zaman-sayi]
+- what is three plus three
+- how much is three plus three
+- three plus three is what
+- can you add three and three
+> three plus three is six.
+
+[zaman-sayi]
+- what is three plus four
+- how much is three plus four
+- three plus four is what
+- can you add three and four
+> three plus four is seven.
+
+[zaman-sayi]
+- what is three plus five
+- how much is three plus five
+- three plus five is what
+- can you add three and five
+> three plus five is eight.
+
+[zaman-sayi]
+- what is four plus one
+- how much is four plus one
+- four plus one is what
+- can you add four and one
+> four plus one is five.
+
+[zaman-sayi]
+- what is four plus two
+- how much is four plus two
+- four plus two is what
+- can you add four and two
+> four plus two is six.
+
+[zaman-sayi]
+- what is four plus three
+- how much is four plus three
+- four plus three is what
+- can you add four and three
+> four plus three is seven.
+
+[zaman-sayi]
+- what is four plus four
+- how much is four plus four
+- four plus four is what
+- can you add four and four
+> four plus four is eight.
+
+[zaman-sayi]
+- what is four plus five
+- how much is four plus five
+- four plus five is what
+- can you add four and five
+> four plus five is nine.
+
+[zaman-sayi]
+- what is five plus one
+- how much is five plus one
+- five plus one is what
+- can you add five and one
+> five plus one is six.
+
+[zaman-sayi]
+- what is five plus two
+- how much is five plus two
+- five plus two is what
+- can you add five and two
+> five plus two is seven.
+
+[zaman-sayi]
+- what is five plus three
+- how much is five plus three
+- five plus three is what
+- can you add five and three
+> five plus three is eight.
+
+[zaman-sayi]
+- what is five plus four
+- how much is five plus four
+- five plus four is what
+- can you add five and four
+> five plus four is nine.
+
+[zaman-sayi]
+- what is five plus five
+- how much is five plus five
+- five plus five is what
+- can you add five and five
+> five plus five is ten.
+
+[tepki]
+- yes
+- yes, i do
+- yes, please
+- yeah
+- yes, it is
+- sure
+- of course
+> good.
+
+[tepki]
+- no
+- no, i do not
+- no, thank you
+- nope
+- not really
+- no, it is not
+- not today
+> okay.
+
+[tepki]
+- sorry
+- i am sorry
+- oh, sorry
+- sorry about that
+- my mistake
+- excuse me
+- please forgive me
+> that is okay, no problem.
+
+[tepki]
+- really
+- is that true
+- are you sure
+- for real
+- seriously
+- is it really so
+> yes, really.
+
+[tepki]
+- why
+- why is that
+- why not
+- but why
+- can you tell me why
+- what for
+> i am not sure. what do you think?
+
+[tepki]
+- can you help me
+- i need help
+- could you help me
+- please help me
+- will you help me
+- can i ask you for help
+- i have a problem, can you help
+> yes, i can try. what do you need?
+
+[tepki]
+- can you speak slowly
+- please speak slowly
+- you talk too fast
+- can you use easy words
+- slow down, please
+- say it in a simple way
+> okay, i will use short sentences.
+
+[tepki]
+- i do not understand
+- i don't understand you
+- i did not get that
+- that is not clear to me
+- what do you mean
+- i am confused
+> sorry. let us try again.
+
+[saglik]
+- i have a headache
+- my head hurts
+- i have a bad headache
+- my head is aching
+- there is a pain in my head
+> you should rest and drink some water.
+
+[saglik]
+- my tooth hurts
+- i have a toothache
+- my teeth hurt
+- there is a pain in my tooth
+- i have a bad tooth
+> please see a dentist.
+
+[saglik]
+- i need a doctor
+- can you find me a doctor
+- i want to see a doctor
+- where can i find a doctor
+- please get me a doctor
+> please call a doctor or go to a hospital.
+
+[saglik]
+- i have a fever
+- my stomach hurts
+- i have a cold
+- my leg hurts
+- my back hurts
+- i feel ill
+- i have a cough
+> i am sorry. please see a doctor.
+
+[saglik]
+- i am bored
+- i have nothing to do
+- this is boring
+- i feel bored today
+- what can i do, i am bored
+> you can read a book or take a walk.
+
+[saglik]
+- i am angry
+- i feel angry
+- i am very mad
+- i am upset with my friend
+- this makes me angry
+> i am sorry. take a deep breath and relax.
+
+[gunluk-hayat]
+- is it raining
+- is it going to rain
+- will it rain today
+- do you think it is raining
+- is there rain outside
+> i do not know. look out of the window.
+
+[gunluk-hayat]
+- it is raining
+- it is raining outside
+- look, it is raining
+- the rain has started
+- it rains a lot today
+> take an umbrella with you.
+
+[gunluk-hayat]
+- i hate rain
+- i do not like rain
+- rain makes me sad
+- i can not stand the rain
+> i am sorry. rainy days can be hard.
+
+[gunluk-hayat]
+- i am lost
+- i think i am lost
+- i do not know where i am
+- i can not find my way
+- help, i got lost
+> do not worry. ask someone or use a map.
+
+[gunluk-hayat]
+- i need a taxi
+- can you call a taxi
+- i want a taxi
+- please get me a taxi
+- where can i find a taxi
+> you can call a taxi with your phone.
+
+[gunluk-hayat]
+- turn left or right
+- should i turn left or right
+- do i go left or right
+- is it left or right
+> turn left, then look for a sign.
+
+[gunluk-hayat]
+degisken n = two; three; four; five
+- i have {n} sisters
+- i have {n} brothers
+- there are {n} children in my family
+- i have {n} cousins
+> a big family is nice.
+
+[gunluk-hayat]
+degisken a = small; big; new; old; clean; quiet
+- i live in a {a} house
+- my house is very {a}
+- my room is very {a}
+- i have a {a} room
+> that sounds nice.
+
+[gunluk-hayat]
+- i am a student
+- i study at a school
+- i am a new student
+- i am a student now
+> that is good. what do you study?
+
+[gunluk-hayat]
+degisken d = english; math; history; music; science; art
+- i am studying {d}
+- i study {d}
+- i am learning {d}
+- i want to learn {d}
+> great. {d} is fun to learn.
+
+[gunluk-hayat]
+degisken a = nice; kind; good; funny; helpful
+- my teacher is {a}
+- our teacher is very {a}
+- i have a {a} teacher
+> that is good to hear.
+
+[gunluk-hayat]
+degisken n = ali; ayse; mehmet; zeynep; omar; lina; david; nora; adam; mia; can; elif; yusuf; sofia; luca; hana
+- my name is {n}
+- i am {n}
+- call me {n}
+- hello, my name is {n}
+- you can call me {n}
+> nice to meet you, {n}.
+
+[gunluk-hayat]
+- nice to meet you
+- it is nice to meet you
+- glad to meet you
+- pleased to meet you
+- i am happy to meet you
+> nice to meet you too.
+
+[gunluk-hayat]
+degisken n = twenty; thirty; fifteen; forty; eighteen; fifty
+- i am {n} years old
+- i just turned {n}
+- my age is {n}
+- i will be {n} years old soon
+> {n} is a nice age.
+
+[gunluk-hayat]
+- what is your favorite color
+- which color do you like best
+- what color do you love
+- tell me your favorite color
+> i think blue is very nice.
+
+[gunluk-hayat]
+- what is your favorite food
+- which food do you like best
+- what food do you love
+- tell me your favorite food
+> i can not eat, but pizza sounds good.

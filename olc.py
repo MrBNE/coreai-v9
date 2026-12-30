@@ -26,7 +26,7 @@ def main():
     for (konu, q, kalip), c in zip(S, cevap):
         ok = re.search(kalip, c) is not None
         # "bilmiyorum" cevaplari yalniz beklendigi yerde dogru sayilir
-        if re.search(r'do not (understand|know that word)', c) and 'do not' not in kalip and q != 'why?' and 'mean' not in q:
+        if re.search(r'do not (understand|know that word)', c) and 'do not understand' not in kalip and 'mean' not in q:
             ok = False
         puan[konu][0] += ok
         puan[konu][1] += 1

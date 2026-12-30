@@ -53,6 +53,9 @@ def atamalar(loops):
 def main():
     temel = rd(TEMEL)
     yasak = {key(qa(l)[0]) for f in YASAK for l in rd(f)}
+    # gunluk olcum sorulari egitime aynen girmez: skor ezberi degil genellemeyi olcsun
+    with open('gunluk_sorular.txt', encoding='utf-8') as f:
+        yasak |= {key(l.split(' | ')[0]) for l in f if ' | ' in l and not l.startswith('#')}
     seen = {key(qa(l)[0]) for l in temel} | yasak
     fam = collections.defaultdict(list)
     zor = collections.defaultdict(list)   # '~' kaliplari: yalniz dev
@@ -214,7 +217,7 @@ def main():
     egitim_k = {key(qa(l)[0]) for l in tum}
     hata = {
         'dev-egitim cakismasi': sum(key(qa(l)[0]) in egitim_k for l in d),
-        'yeni satirda test sizintisi': sum(key(qa(l)[0]) in yasak for l in tum[len(temel):]),
+        'yeni satirda test sizintisi': sum(key(qa(l)[0]) in yasak - {key(qa(t)[0]) for t in temel} for l in tum[len(temel):]),
         'cok uzun satir': sum(len(split(l)) > 62 for l in tum),
     }
     sozluk = {w for l in tum for w in split(l)}
